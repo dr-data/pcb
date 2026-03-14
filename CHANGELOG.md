@@ -12,6 +12,7 @@ and this project adheres to Semantic Versioning (https://semver.org/spec/v2.0.0.
 
 - Stop syncing `Alternatives` and `Matcher` component metadata into KiCad footprint fields during layout sync.
 - `pcb bom` now keeps MOQ-expensive offers in BOM output but marks them hard to source in table summaries instead of dropping them.
+- Reject same-package package URLs in `Module()` and require relative paths instead of adding self-dependencies.
 
 ## [0.3.54] - 2026-03-12
 
