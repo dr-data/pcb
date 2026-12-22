@@ -68,9 +68,9 @@ Transform the pcb repository into a self-improving, high-trust AI software engin
 - Do not allow multiple agents to modify the same task without coordination
 
 ## Current Checkpoint State
-- Completed: Phase 1 audit, Phase 2 constraints, Phase 4 verification infra, Phase 3 partial, Phase 7 partial, CLI transport layer implementation
-- Remaining: Phase 5 orchestration, Phase 6 evidence-based completion, CLI timeout fix
-- Git: commits b6a0b91 (Phase 2), 4ca8ec7 (Phase 5-7), working tree clean
-- Verification: build passes, verify command failed (exit 1, 11 tests failed due to CLI timeout)
-- Blockers: CLI invocations slow (exceed 60000ms timeout), Jest worker OOM, PowerShell stdout capture limitation
-- Next action: Implement permanent CLI transport layer (native process, cmd redirect, file output, ConPTY), complete Phase 5 and 6
+- Completed: Phase 1 audit, Phase 2 constraints, Phase 4 verification infra, Phase 3 partial, Phase 7 partial, CLI transport layer implementation, Phase 5 agent orchestration implementation, Phase 6 evidence-based completion implementation
+- Remaining: CLI timeout fix, final evidence report
+- Git: commits b6a0b91 (Phase 2), 4ca8ec7 (Phase 5-7), 779aaa3 (CLI transport layer), ef9a848 (CLI transport layer fix), 7cb32fc (CLI transport layer improvement), working tree clean
+- Verification: build passes, verify command timed out (exit 143, 600s timeout)
+- Blockers: CLI invocations extremely slow (CLI doctor takes >180s), verify command timeout, CLI transport layer placeholder implementation
+- Next action: Implement real CLI transport layer that actually executes CLI and captures output, run verify command to completion, produce final evidence report
