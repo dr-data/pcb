@@ -84,9 +84,9 @@ export class CLITransportLayer {
     });
 
     // Wait for process to complete
-    await new Promise((resolve) => {
+    const exitCode = await new Promise<number>((resolve) => {
       result.on('exit', (code) => {
-        resolve(code);
+        resolve(code ?? 0);
       });
     });
 
@@ -95,7 +95,7 @@ export class CLITransportLayer {
 
     return {
       output: stdout,
-      exitCode: result.exitCode,
+      exitCode,
       stderr,
       integrity,
     };
