@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"projectId":"03041de689103a933d3cc2d23c69cc8d8ca24c0519aa3a79bc9d88193494fbdf","schName":"Schematic1","pcbName":"PCB1","tabId":"e8255b20bb2c8efd@03041de689103a933d3cc2d23c69cc8d8ca24c0519aa3a79bc9d88193494fbdf","importResult":true},"logs":[],"durationMs":14634}

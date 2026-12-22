@@ -1,0 +1,2 @@
+
+{"ok":true,"value":{"realCase1":{"outline":[{"id":"77ab51056bd3f644","layer":11,"source":["R",0,0,96.5,49.5,0,0]}],"persistence":true},"realCase2":{"routingCompleted":true},"realCase3":{"boardOutlineLayer":{"id":11,"name":"Board Outline Layer","type":"OTHER"},"layersCount":260}},"logs":[],"durationMs":73}
