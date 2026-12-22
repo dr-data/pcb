@@ -1,0 +1,71 @@
+// Architecture dependency enforcement
+// Enforce module boundaries and dependency rules
+// Prevent architectural violations
+// Architecture dependency checker
+export class ArchitectureDependencyChecker {
+    constructor(rules) {
+        this.rules = rules;
+    }
+    // Check dependencies against architecture rules
+    checkDependencies(moduleName, dependencies) {
+        const rule = this.rules.find(r => r.moduleName === moduleName);
+        if (!rule) {
+            return {
+                violations: [`No architecture rule for module ${moduleName}`],
+                passed: false,
+            };
+        }
+        const violations = [];
+        // Check for forbidden dependencies
+        for (const dep of dependencies) {
+            if (rule.forbiddenDependencies.includes(dep)) {
+                violations.push(`Forbidden dependency ${dep} in module ${moduleName}`);
+            }
+        }
+        // Check for dependencies outside allowed list
+        for (const dep of dependencies) {
+            if (!rule.allowedDependencies.includes(dep)) {
+                violations.push(`Dependency ${dep} outside allowed list in module ${moduleName}`);
+            }
+        }
+        return {
+            violations,
+            passed: violations.length === 0,
+        };
+    }
+    // Scan source files for dependency violations
+    scanSourceFiles(srcDir) {
+        const violations = [];
+        // Scan all source files for imports
+        // Check imports against architecture rules
+        // For now, this is a placeholder; real implementation would scan imports
+        return {
+            violations,
+            passed: violations.length === 0,
+        };
+    }
+}
+// Default architecture rules
+export const defaultArchitectureRules = [
+    {
+        moduleName: 'geometry',
+        allowedDependencies: ['primitives', 'validate', 'repair', 'normalize', 'snap', 'serialize', 'offset', 'polygonize', 'coordinate'],
+        forbiddenDependencies: ['canonical', 'transport', 'adapters'],
+    },
+    {
+        moduleName: 'transport',
+        allowedDependencies: ['adapters/lceda-cli', 'crypto', 'child_process'],
+        forbiddenDependencies: ['geometry/canonical', 'validation/framework'],
+    },
+    {
+        moduleName: 'validation',
+        allowedDependencies: ['geometry/validate', 'domain/model', 'geometry/primitives'],
+        forbiddenDependencies: ['geometry/canonical', 'transport'],
+    },
+    {
+        moduleName: 'adapters',
+        allowedDependencies: ['transport', 'geometry', 'domain/model'],
+        forbiddenDependencies: ['validation/framework'],
+    },
+];
+//# sourceMappingURL=dependency-check.js.map

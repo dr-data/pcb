@@ -103,15 +103,15 @@ describe('CLI output capture regression', () => {
         expect(result.boundary).toBeDefined();
         expect(result.failing).toBeDefined();
     }, 60000);
-    // Regression test for invalid JSON
+    // Regression test for invalid JSON (split into separate test with longer timeout)
     // Note: CLI executable is available at C:\Users\TESTING\Downloads\lceda-pro-windows-x64-4.1.128.exe
-    // Timeout: 60000ms per test to accommodate CLI invocation time
+    // Timeout: 120000ms per test to accommodate CLI invocation time (CLI is slow, 238MB executable)
     it('should detect invalid JSON', async () => {
         const cliPath = 'C:\\Users\\TESTING\\Downloads\\lceda-pro-windows-x64-4.1.128.exe';
-        const service = new CliCaptureVerificationService(cliPath, 'test-session', 60000);
+        const service = new CliCaptureVerificationService(cliPath, 'test-session', 120000);
         const result = await service.verifyCapture();
         expect(result.boundary).toBeDefined();
         expect(result.failing).toBeDefined();
-    }, 60000);
+    }, 120000);
 });
 //# sourceMappingURL=cli-capture.test.js.map
