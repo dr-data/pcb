@@ -25,7 +25,7 @@ export class ReliableTransport {
             args.push('--args', JSON.stringify(request.args));
         }
         args.push('--timeout', String(this.timeoutMs));
-        // Use Start-Process with redirect to capture stdout (PowerShell does not capture stdout)
+        // Use Node.js spawn with stdio:'pipe' to capture stdout (PowerShell cannot capture this CLI's output)
         const child = spawn(this.cliPath, args, { stdio: 'pipe' });
         let stdout = '';
         let stderr = '';

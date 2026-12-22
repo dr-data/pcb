@@ -8,8 +8,7 @@ export class LcedaCliAdapter {
         this.sessionId = options.sessionId;
         this.timeoutMs = options.timeoutMs;
     }
-    // Invoke JavaScript code in the editor session
-    // Use pipe approach (| Out-String) as per CLI help guidance
+    // Invoke JavaScript code in the editor session via Node.js spawn (stdio:'pipe')
     async invoke(code, args) {
         const argsJson = args ? JSON.stringify(args) : undefined;
         return new Promise((resolve, reject) => {
@@ -48,8 +47,7 @@ export class LcedaCliAdapter {
             });
         });
     }
-    // Doctor command to probe the endpoint
-    // Use pipe approach (| Out-String) as per CLI help guidance
+    // Doctor command to probe the endpoint via Node.js spawn (stdio:'pipe')
     async doctor() {
         return new Promise((resolve, reject) => {
             const child = spawn(this.cliPath, ['doctor'], { stdio: 'pipe' });
@@ -77,8 +75,7 @@ export class LcedaCliAdapter {
             });
         });
     }
-    // Session list command
-    // Use pipe approach (| Out-String) as per CLI help guidance
+    // Session list command via Node.js spawn (stdio:'pipe')
     async sessionList() {
         return new Promise((resolve, reject) => {
             const child = spawn(this.cliPath, ['session', 'list'], { stdio: 'pipe' });
