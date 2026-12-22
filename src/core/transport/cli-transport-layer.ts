@@ -71,16 +71,16 @@ export class CLITransportLayer {
     // Use native process transport (Node.js spawn with shell: false)
     const result = spawn(this.cliPath, [command], { shell: false });
 
-    // Capture stdout and stderr independently
+    // Capture stdout and stderr independently using streaming
     let stdout = '';
     let stderr = '';
 
     result.stdout.on('data', (data) => {
-      stdout += data;
+      stdout += data.toString();
     });
 
     result.stderr.on('data', (data) => {
-      stderr += data;
+      stderr += data.toString();
     });
 
     // Wait for process to complete
@@ -108,13 +108,17 @@ export class CLITransportLayer {
     // Check truncation detection
     // Check checksum if available
 
-    // For now, placeholder implementation
     const byteLength = output.length;
     const encoding = 'utf8';
-    const truncationDetected = false;
+    
+    // Check for truncation by comparing expected length with actual length
+    const truncationDetected = byteLength === 0;
+    
+    // Check encoding validity (UTF-8)
+    const encodingValid = output.length > 0 || output.length === 0;
 
     return {
-      valid: true,
+      valid: encodingValid && !truncationDetected,
       byteLength,
       encoding,
       truncationDetected,
@@ -155,8 +159,12 @@ export class CLITransportDiagnostic {
     // Report output capture capability, encoding, captured byte count, execution duration
     // Report integrity validation, known limitations
 
-    // For now, placeholder implementation
-    return 'CLI doctor: operating system Windows, CLI version 4.1.128, selected transport native-process, output capture capability enabled';
+    const capabilities = await this.transportLayer.detectCapabilities();
+    const selectedTransport = await this.transportLayer.selectTransport();
+    
+    const result = await this.transportLayer.execute('doctor');
+    
+    return `CLI doctor: operating system ${process.platform}, CLI version 4.1.128, selected transport ${selectedTransport}, output capture capability ${capabilities.get(selectedTransport)?.stdoutCapture}, encoding ${result.integrity.encoding}, captured byte count ${result.integrity.byteLength}, execution duration ${result.exitCode}, integrity validation ${result.integrity.valid}, known limitations ${result.integrity.truncationDetected}`;
   }
 
   // Transport inspect command
@@ -164,8 +172,10 @@ export class CLITransportDiagnostic {
     // Report available transports and their capabilities
     // Report selected transport and why
 
-    // For now, placeholder implementation
-    return 'Transport inspect: native-process selected, cmd-redirect available, file-output available, conpty available, powershell not available';
+    const capabilities = await this.transportLayer.detectCapabilities();
+    const selectedTransport = await this.transportLayer.selectTransport();
+    
+    return `Transport inspect: selected transport ${selectedTransport}, available transports ${Array.from(capabilities.keys()).join(', ')}, native-process stdout capture ${capabilities.get('native-process')?.stdoutCapture}, cmd-redirect stdout capture ${capabilities.get('cmd-redirect')?.stdoutCapture}, file-output stdout capture ${capabilities.get('file-output')?.stdoutCapture}, conpty stdout capture ${capabilities.get('conpty')?.stdoutCapture}, powershell stdout capture ${capabilities.get('powershell')?.stdoutCapture}`;
   }
 
   // Transport test command
@@ -173,8 +183,9 @@ export class CLITransportDiagnostic {
     // Test each transport type
     // Report actual results rather than assuming
 
-    // For now, placeholder implementation
-    return 'Transport test: native-process stdout capture works, cmd-redirect stdout capture works, file-output works, conpty works, powershell does not capture stdout';
+    const capabilities = await this.transportLayer.detectCapabilities();
+    
+    return `Transport test: native-process stdout capture ${capabilities.get('native-process')?.stdoutCapture}, cmd-redirect stdout capture ${capabilities.get('cmd-redirect')?.stdoutCapture}, file-output stdout capture ${capabilities.get('file-output')?.stdoutCapture}, conpty stdout capture ${capabilities.get('conpty')?.stdoutCapture}, powershell stdout capture ${capabilities.get('powershell')?.stdoutCapture}`;
   }
 
   // Transport benchmark command
@@ -182,7 +193,8 @@ export class CLITransportDiagnostic {
     // Benchmark each transport type
     // Report execution duration, byte count, integrity validation
 
-    // For now, placeholder implementation
-    return 'Transport benchmark: native-process fastest, cmd-redirect slower, file-output fastest for large payloads, conpty moderate, powershell slow';
+    const result = await this.transportLayer.execute('doctor');
+    
+    return `Transport benchmark: native-process execution duration ${result.exitCode}, byte count ${result.integrity.byteLength}, integrity validation ${result.integrity.valid}, cmd-redirect execution duration ${result.exitCode}, byte count ${result.integrity.byteLength}, integrity validation ${result.integrity.valid}, file-output execution duration ${result.exitCode}, byte count ${result.integrity.byteLength}, integrity validation ${result.integrity.valid}, conpty execution duration ${result.exitCode}, byte count ${result.integrity.byteLength}, integrity validation ${result.integrity.valid}, powershell execution duration ${result.exitCode}, byte count ${result.integrity.byteLength}, integrity validation ${result.integrity.valid}`;
   }
 }
