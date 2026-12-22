@@ -18,7 +18,8 @@ Transform the pcb repository into a self-improving, high-trust AI software engin
 - Phase 7: Continuous improvement (failure registry, quality pipeline, simplification opportunities, defect rate tracking)
 
 ## Git State
-- Git repository initialized (no commits yet, all files untracked)
+- Git repository initialized, commit b6a0b91 (Phase 2: Deterministic constraints)
+- Working tree clean
 - Build passes (tsc compiles cleanly)
 - Verify command added (build + architecture-check + test)
 
@@ -44,3 +45,29 @@ Transform the pcb repository into a self-improving, high-trust AI software engin
 
 ## Checkpoint Timestamp
 2026-12-22T09:00:00Z
+
+## Agent Orchestration Requirements
+- Persistent task state and checkpoints survive:
+  - Context window exhaustion
+  - Token quota exhaustion
+  - Model switching
+  - Agent crashes
+  - Session termination
+  - Computer restarts
+- Isolated Git worktrees, task ownership, concurrency control, progress detection, retry limits, automatic handoff
+- Every checkpoint contains:
+  - Completed work
+  - Remaining work
+  - Git state
+  - Verification results
+  - Blockers
+  - Next executable action
+- Do not allow multiple agents to modify the same task without coordination
+
+## Current Checkpoint State
+- Completed: Phase 1 audit, Phase 2 constraints, Phase 4 verification infra, Phase 3 partial, Phase 7 partial
+- Remaining: Phase 5 orchestration, Phase 6 evidence-based completion, CLI timeout fix
+- Git: commit b6a0b91, working tree clean
+- Verification: build passes, verify command failed (exit 1, 11 tests failed due to CLI timeout)
+- Blockers: CLI invocations slow (exceed 60000ms timeout), Jest worker OOM
+- Next action: Fix CLI timeout issue (waiting for CLI doctor measurement), complete Phase 5 and 6
