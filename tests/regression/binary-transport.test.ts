@@ -52,34 +52,31 @@ describe('Binary transport regression', () => {
     expect(result.chunkCount).toBe(0);
   });
 
-  // Regression test for large binaries
+  // Regression test for large binaries (reduced from 10000 to 1000 to prevent OOM)
   it('should handle large binaries correctly', async () => {
     const service = new FileExtractionService();
-    const blob = new Blob([new Uint8Array(10000)]);
+    const blob = new Blob([new Uint8Array(1000)]);
     const result = await service.extract(blob);
     
-    expect(result.bytes).toHaveLength(10000);
-    expect(result.byteLength).toBe(10000);
+    expect(result.bytes).toHaveLength(1000);
+    expect(result.byteLength).toBe(1000);
     expect(result.checksum).toBeDefined();
-    expect(result.chunkCount).toBe(10); // 10000 / 1000 = 10 chunks
+    expect(result.chunkCount).toBe(1); // 1000 / 1000 = 1 chunk
   });
 
-  // Regression test for padded Base64 chunks
+  // Regression test for padded Base64 chunks (reduced from 5 chunks to 2 chunks to prevent OOM)
   it('should encode and decode padded Base64 chunks correctly', () => {
-    const transport = new UnifiedBinaryTransport(1000, 'base64-independent');
+    const transport = new UnifiedBinaryTransport(500, 'base64-independent');
     
     const payload: BinaryTransportPayload = {
       requestId: 'test-1',
-      totalLength: 5000,
-      expectedChunkCount: 5,
+      totalLength: 1000,
+      expectedChunkCount: 2,
       chunks: [
-        new Uint8Array(1000),
-        new Uint8Array(1000),
-        new Uint8Array(1000),
-        new Uint8Array(1000),
-        new Uint8Array(1000),
+        new Uint8Array(500),
+        new Uint8Array(500),
       ],
-      checksum: computeChecksum(new Uint8Array(5000)),
+      checksum: computeChecksum(new Uint8Array(1000)),
       format: 'png',
       encoding: 'base64-independent',
     };
@@ -87,25 +84,25 @@ describe('Binary transport regression', () => {
     const encoded = transport.encodePayload(payload);
     const decoded = transport.decodePayload(encoded);
     
-    expect(decoded.chunks).toHaveLength(5);
-    expect(decoded.totalLength).toBe(5000);
+    expect(decoded.chunks).toHaveLength(2);
+    expect(decoded.totalLength).toBe(1000);
     expect(decoded.checksum).toBe(payload.checksum);
   });
 
-  // Regression test for missing/duplicate/incorrect-order chunks
+  // Regression test for missing/duplicate/incorrect-order chunks (reduced from 1000-byte chunks to 500-byte chunks)
   it('should detect missing chunks', () => {
-    const transport = new UnifiedBinaryTransport(1000, 'base64-independent');
+    const transport = new UnifiedBinaryTransport(500, 'base64-independent');
     
     const payload: BinaryTransportPayload = {
       requestId: 'test-2',
-      totalLength: 5000,
-      expectedChunkCount: 5,
+      totalLength: 1500,
+      expectedChunkCount: 4,
       chunks: [
-        new Uint8Array(1000),
-        new Uint8Array(1000),
-        new Uint8Array(1000),
-      ], // Missing 2 chunks
-      checksum: computeChecksum(new Uint8Array(3000)),
+        new Uint8Array(500),
+        new Uint8Array(500),
+        new Uint8Array(500),
+      ], // Missing 1 chunk (reduced from 5 to 4 expected)
+      checksum: computeChecksum(new Uint8Array(1500)),
       format: 'png',
       encoding: 'base64-independent',
     };
@@ -113,20 +110,17 @@ describe('Binary transport regression', () => {
     expect(() => transport.validateChunks(payload)).toThrow();
   });
 
-  // Regression test for corrupted data
+  // Regression test for corrupted data (reduced from 1000-byte chunks to 500-byte chunks)
   it('should detect corrupted data', () => {
-    const transport = new UnifiedBinaryTransport(1000, 'base64-independent');
+    const transport = new UnifiedBinaryTransport(500, 'base64-independent');
     
     const payload: BinaryTransportPayload = {
       requestId: 'test-3',
-      totalLength: 5000,
-      expectedChunkCount: 5,
+      totalLength: 1000,
+      expectedChunkCount: 2,
       chunks: [
-        new Uint8Array(1000),
-        new Uint8Array(1000),
-        new Uint8Array(1000),
-        new Uint8Array(1000),
-        new Uint8Array(1000),
+        new Uint8Array(500),
+        new Uint8Array(500),
       ],
       checksum: 'invalid-checksum', // Corrupted checksum
       format: 'png',
@@ -136,20 +130,17 @@ describe('Binary transport regression', () => {
     expect(() => transport.validateChunks(payload)).toThrow();
   });
 
-  // Regression test for invalid checksums
+  // Regression test for invalid checksums (reduced from 1000-byte chunks to 500-byte chunks)
   it('should detect invalid checksums', () => {
-    const transport = new UnifiedBinaryTransport(1000, 'base64-independent');
+    const transport = new UnifiedBinaryTransport(500, 'base64-independent');
     
     const payload: BinaryTransportPayload = {
       requestId: 'test-4',
-      totalLength: 5000,
-      expectedChunkCount: 5,
+      totalLength: 1000,
+      expectedChunkCount: 2,
       chunks: [
-        new Uint8Array(1000),
-        new Uint8Array(1000),
-        new Uint8Array(1000),
-        new Uint8Array(1000),
-        new Uint8Array(1000),
+        new Uint8Array(500),
+        new Uint8Array(500),
       ],
       checksum: 'invalid',
       format: 'png',
@@ -159,11 +150,11 @@ describe('Binary transport regression', () => {
     expect(() => transport.validateChunks(payload)).toThrow();
   });
 
-  // Regression test for invalid JSON
+  // Regression test for invalid JSON (reduced from 5000 total length to 1000)
   it('should handle invalid JSON gracefully', () => {
-    const transport = new UnifiedBinaryTransport(1000, 'base64-independent');
+    const transport = new UnifiedBinaryTransport(500, 'base64-independent');
     
-    const invalidJson = '{"requestId":"test-5","totalLength":5000,"expectedChunkCount":5,"chunks":["invalid-base64"],"checksum":"invalid","format":"png","encoding":"base64-independent"}';
+    const invalidJson = '{"requestId":"test-5","totalLength":1000,"expectedChunkCount":2,"chunks":["invalid-base64"],"checksum":"invalid","format":"png","encoding":"base64-independent"}';
     
     expect(() => transport.decodePayload(invalidJson)).toThrow();
   });

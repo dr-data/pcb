@@ -13,4 +13,6 @@ module.exports = {
   ],
   collectCoverageFrom: ['src/**/*.ts'],
   coverageDirectory: 'coverage',
+  // Reduce memory usage per worker to prevent OOM crashes
+  maxWorkers: 2,
 };

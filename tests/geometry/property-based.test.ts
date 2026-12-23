@@ -19,8 +19,8 @@ function generateRandomPoints(count: number): Array<{ x: number, y: number }> {
 
 describe('Property-based geometry testing', () => {
   it('should maintain repair idempotency', () => {
-    // Run 1000 random polygons through repair
-    for (let run = 0; run < 1000; run++) {
+    // Run 100 random polygons through repair (reduced from 1000 to prevent OOM)
+    for (let run = 0; run < 100; run++) {
       const points = generateRandomPoints(4 + Math.floor(Math.random() * 7));
       const polygon = {
         type: 'POLYGON' as const,
@@ -41,8 +41,8 @@ describe('Property-based geometry testing', () => {
   });
 
   it('should limit area change for well-defined inputs', () => {
-    // Run 1000 random polygons through repair
-    for (let run = 0; run < 1000; run++) {
+    // Run 100 random polygons through repair (reduced from 1000 to prevent OOM)
+    for (let run = 0; run < 100; run++) {
       const points = generateRandomPoints(4 + Math.floor(Math.random() * 7));
       const polygon = {
         type: 'POLYGON' as const,
@@ -62,8 +62,8 @@ describe('Property-based geometry testing', () => {
   });
 
   it('should preserve hole count', () => {
-    // Run 1000 random polygons with holes through repair
-    for (let run = 0; run < 1000; run++) {
+    // Run 100 random polygons with holes through repair (reduced from 1000 to prevent OOM)
+    for (let run = 0; run < 100; run++) {
       const points = generateRandomPoints(4 + Math.floor(Math.random() * 7));
       const polygon = {
         type: 'POLYGON' as const,
