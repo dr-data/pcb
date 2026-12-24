@@ -45,11 +45,12 @@ export class LcedaEditorAPIAdapter implements EditorAPIAdapter {
 
   // Read board outline from editor using LCEDA API
   async readBoardOutline(layerId: number): Promise<Polygon> {
-    // Get all polylines on the specified layer
+    // Get all primitives on the specified layer (including rectangles, polylines, lines, arcs)
+    // The board outline may be stored as a rectangle (R format), polyline (L format), or other formats
     const result = await this.cliAdapter.invoke(
-      `const polylines = await eda.pcb_PrimitivePolyline.getAll();` +
-      `const outlinePolylines = polylines.filter(p => p.layer === ${layerId});` +
-      `return outlinePolylines.map(p => p.polygon);`
+      `const primitives = await eda.pcb_Primitive.getAll();` +
+      `const outlinePrimitives = primitives.filter(p => p.layer === ${layerId});` +
+      `return outlinePrimitives.map(p => p.polygon);`
     );
     
     if (!result.ok) {
@@ -59,7 +60,8 @@ export class LcedaEditorAPIAdapter implements EditorAPIAdapter {
     // Deserialize the polygon data
     const polygonData = result.value;
     if (Array.isArray(polygonData) && polygonData.length > 0) {
-      // Take the first polygon
+      // Take the first polygon (the board outline)
+      // The rectangle format ["R",0,0,96.5,49.5,0,0] needs to be converted to a closed contour with 4 segments
       return this.lcedaArrayToPolygon(polygonData[0]);
     }
     
