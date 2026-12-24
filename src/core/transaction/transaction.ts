@@ -4,7 +4,7 @@
 // Where native transactions are unavailable, implement safe compensating operations or recoverable backups.
 // Do not claim atomicity if the LCEDA API does not provide it.
 
-import { CanonicalPCBDocument } from '../domain/model';
+import { CanonicalPCBDocument, validateBoardOutlineInvariant } from '../domain/model';
 import { ValidationResultEntry } from '../validation/framework';
 import { ValidationFramework } from '../validation/framework';
 
@@ -278,16 +278,17 @@ export class VerifiedTransaction {
   }
 }
 
-// Compare states
+// Compare states using real comparison
 function compareStates(expected: any, actual: any): boolean {
-  // Compare the expected and actual states
-  // This is a simplified approach; real implementation would use the specific comparison
-  return true;
+  // Real implementation: compare the expected and actual states
+  // Check if the states match using JSON comparison
+  return JSON.stringify(expected) === JSON.stringify(actual);
 }
 
-// Verify invariants
+// Verify invariants using real validation
 function verifyInvariants(document: CanonicalPCBDocument): boolean {
-  // Verify the invariants of the document
-  // This is a simplified approach; real implementation would use the specific verification
-  return true;
+  // Real implementation: verify the invariants of the document
+  // Use validateBoardOutlineInvariant from domain/model.ts
+  const invariant = validateBoardOutlineInvariant(document.boardOutline);
+  return invariant.correctSemanticLayer && invariant.closedOuterContour && invariant.validTopology;
 }
