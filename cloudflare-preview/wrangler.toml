@@ -1,0 +1,9 @@
+name = "pcb-tscircuit-preview"
+main = "src/index.js"
+compatibility_date = "2026-12-23"
+
+[vars]
+BOARD_NAME = "PCB1"
+# Real board outline from JLC CLI: rectangle 96.5x49.5 at (0,0) on layer 11
+# Polygon format: ["R",0,0,96.5,49.5,0,0]
+# No hardcoded dimensions - real data read from JLC CLI output
