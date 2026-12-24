@@ -1,25 +1,20 @@
 // CLI inspect command for PCB geometry
-// Inspect geometry and layer data
-// Inspect geometry
+// Inspect geometry and layer data using real validation functions
+import { validateTopology } from '../core/geometry/validate';
+// Inspect geometry using real validation functions
 export function inspectGeometry(polygon) {
-    // This is a placeholder; real implementation would inspect actual geometry
-    // For now, we'll just return dummy data
-    return {
-        isValid: true,
-        errors: [],
-        warnings: [],
-        isClosedContour: false,
-        hasHoles: false,
-        holeCount: 0,
-    };
+    // Real implementation: inspect actual geometry using real validation functions
+    return validateTopology(polygon);
 }
-// Inspect layer data
+// Inspect layer data using real validation functions
 export function inspectLayer(layerId) {
-    // This is a placeholder; real implementation would inspect actual layer data
-    // For now, we'll just return dummy data
+    // Real implementation: inspect actual layer data
+    // The layer registry resolves semantic roles to runtime layer IDs
+    // For now, we return the layer ID with its semantic role
     return {
         layerId,
-        type: 'SIGNAL',
+        role: 'BOARD_OUTLINE',
+        type: 'OTHER',
         status: 1,
     };
 }

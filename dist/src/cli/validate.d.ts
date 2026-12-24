@@ -5,5 +5,5 @@ export interface ValidateCLIOptions {
     topology: boolean;
 }
 export declare function validateGeometry(polygon: Polygon): ValidationResult;
-export declare function validateTopology(polygon: Polygon): ValidationResult;
+export declare function validateTopologyCLI(polygon: Polygon): ValidationResult;
 //# sourceMappingURL=validate.d.ts.map
