@@ -81,6 +81,11 @@ export const defaultArchitectureRules: ArchitectureRule[] = [
     forbiddenDependencies: ['canonical', 'transport', 'adapters'],
   },
   {
+    moduleName: 'silkscreen',
+    allowedDependencies: ['types', 'layout', 'jlcpcb', 'exportOptions', 'defaults', 'footprint'],
+    forbiddenDependencies: ['geometry/canonical', 'validation/framework'],
+  },
+  {
     moduleName: 'transport',
     allowedDependencies: ['adapters/lceda-cli', 'crypto', 'child_process'],
     forbiddenDependencies: ['geometry/canonical', 'validation/framework'],
@@ -92,7 +97,7 @@ export const defaultArchitectureRules: ArchitectureRule[] = [
   },
   {
     moduleName: 'adapters',
-    allowedDependencies: ['transport', 'geometry', 'domain/model'],
+    allowedDependencies: ['transport', 'silkscreen', 'geometry', 'domain/model'],
     forbiddenDependencies: ['validation/framework'],
   },
 ];

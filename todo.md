@@ -1,36 +1,48 @@
-# Self-Improving AI Software Engineering Environment — todo checklist
+# OpenCode v2.6.7 Windows directory autocomplete bug fix
 
-## Phase A: Frame
-1. Read Principles section of poteto-mode (done)
-2. Definition of done: `npm run verify` passes all gates on real artifact, evidence report produced
-3. Scope: audit, deterministic constraints, bug prevention, verification infra, agent orchestration, evidence-based completion, continuous improvement
-4. Rigor level: high (production-readiness mission with external gates)
+Goal: Permanently fix the `/cd` directory Tab-completion bug that appends `path.sep` (backslash on Windows) instead of `/`, producing malformed paths like `pcb\/` or `pcb/\`.
 
-## Phase B: Design the workflow
-5. Audit existing implementation (src/core, src/cli, tests)
-6. Identify duplicated logic, hidden assumptions, hardcoded dimensions, numerical instability, incomplete error handling
-7. Verify all scripts use shared geometry engine instead of bypassing it
-8. Establish measurable baseline (test counts, build status, performance)
-9. Build verification harness before the work, baseline captured from pre-change state
-10. Design deterministic constraints (type checking, schema validation, architecture enforcement, forbidden APIs, module boundaries, state transitions, data integrity, security, performance budgets, quality gates)
-11. Design bug prevention pipeline (reproduce, failing regression test, root cause, generalise, fix, property tests, search for similar defects, verify independently, record in failure registry)
-12. Design verification infrastructure (unified verify command, feature map)
-13. Design agent orchestration (persistent task state, checkpoints, worktrees, task ownership, concurrency, retry limits, handoff)
-14. Design evidence-based completion (command output, passing tests, runtime recordings, benchmarks, architecture validation, git diff, regression prevention evidence)
-15. Design continuous improvement (failure registry, quality pipeline, simplification opportunities, defect rate tracking)
+## Playbook steps (bug-fix)
 
-## Phase C: Run the loop
-16. Execute repository audit (Phase 1 of mission)
-17. Execute deterministic constraints (Phase 2 of mission)
-18. Execute bug prevention (Phase 3 of mission)
-19. Execute verification infrastructure (Phase 4 of mission)
-20. Execute agent orchestration (Phase 5 of mission)
-21. Execute evidence-based completion (Phase 6 of mission)
-22. Execute continuous improvement (Phase 7 of mission)
+1. [ ] Reproduce the bug on Windows via the driver skill
+2. [ ] Binary-search the cause; form hypotheses, rule them out with runtime evidence
+3. [ ] Plan the fix (architect if it crosses function boundaries)
+4. [ ] Verify on the same surface (Windows)
+5. [ ] Stage commits: failing repro first, fix on top
+6. [ ] Run Opening a PR
 
-## Phase D: Keep the audit trail
-23. Log decisions via show-me-your-work (decisions.tsv)
+## Implementation requirements from user
 
-## Phase E: Verify and hand back
-24. Verify against definition of done on real product
-25. Final evidence report with before/after, confirmed defects, test counts, verification results, performance comparisons, code line count changes, dependency changes, remaining limitations
+1. [ ] Check out exact v2.6.7 source
+2. [ ] Inspect upstream issue #56109 and PRs #65675, #71005
+3. [ ] Reproduce before modifying code
+4. [ ] Fix directory insertion, completion, search and resolution
+5. [ ] Consistent path separators throughout autocomplete pipeline
+6. [ ] Account for local Windows + macOS clients on Windows servers
+7. [ ] Preserve Windows drive roots, UNC paths, relative paths, POSIX filenames
+8. [ ] Inspect other autocomplete functions for same defect
+9. [ ] Add permanent regression tests
+10. [ ] Build patched Windows executable (+ macOS client if needed)
+11. [ ] Back up existing executable before installation
+12. [ ] Preserve configs, plugins, sessions, auth, provider settings
+13. [ ] Verify installed executable and running server versions
+14. [ ] Perform actual interactive TUI testing on Windows
+
+## Acceptance criteria
+
+- [ ] `/cd pcb` with Tab produces `pcb/`
+- [ ] Nested directory completion works repeatedly
+- [ ] Both Enter and Tab work
+- [ ] Forward slash and Windows backslash input work
+- [ ] Absolute and relative paths work
+- [ ] Directory names with spaces work
+- [ ] Windows drive roots and UNC paths work
+- [ ] Remote Windows directory navigation from macOS works
+- [ ] No regression on macOS or Linux
+
+## Constraints
+
+- Do NOT implement a workaround requiring manual path correction
+- Do NOT change Strata, Cloudflare, model configs, or network settings
+- Provide: source diff, regression test results, build commands, install commands, rollback procedure
+- Do NOT declare success until actual interactive directory navigation test passes
