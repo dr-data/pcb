@@ -34,5 +34,5 @@ export declare class CapabilityRegistry {
     isAvailable(capability: ApiCapability): boolean;
     getAllCapabilities(): CapabilityDiscoveryResult[];
 }
-export declare function buildCapabilityRegistryFromDiscovery(version: string, cliAdapter: any): CapabilityRegistry;
+export declare function buildCapabilityRegistryFromDiscovery(version: string): Promise<CapabilityRegistry>;
 //# sourceMappingURL=capability.d.ts.map
