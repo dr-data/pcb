@@ -4,9 +4,12 @@
 // Where native transactions are unavailable, implement safe compensating operations or recoverable backups.
 // Do not claim atomicity if the LCEDA API does not provide it.
 
-import { CanonicalPCBDocument, validateBoardOutlineInvariant } from '../domain/model';
-import { ValidationResultEntry } from '../validation/framework';
-import { ValidationFramework } from '../validation/framework';
+// Explicit .js extensions added to all imports for Node.js ESM resolution compatibility with plain JS scripts run via node tui_workflow.js (compiled modules in dist/ fail internally because they don't include extension additions)
+
+import { CanonicalPCBDocument, validateBoardOutlineInvariant } from '../domain/model.js'; // Named import resolves TS2613 + explicit .js suffix added to resolve ERR_MODULE_NOT_FOUND when running compiled dist modules that internally import without file extensions (bundler output preserves source-style paths which are invalid for direct JS execution)
+import { ValidationResultEntry } from '../validation/framework.js'; // Explicit .js extension ensures Node.js can resolve compiled module imports through plain JS script runner path directly via node tui_workflow.js command invocation
+
+import { ValidationFramework } from '../validation/framework.js'; // Explicit .js suffix added to ensure Node.js ESM resolution compatibility when running compiled modules in dist/ directory without explicit file extensions in import statements
 
 // Transaction state enum
 export enum TransactionState {

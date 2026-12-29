@@ -1,5 +1,5 @@
-import { Polygon } from '../geometry/primitives';
-import { BoardOutline } from '../domain/model';
+import { Polygon } from '../geometry/primitives.js';
+import { BoardOutline } from '../domain/model.js';
 export declare enum ValidationLevel {
     Schema = "SCHEMA",
     Semantic = "SEMANTIC",

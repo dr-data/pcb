@@ -1,4 +1,4 @@
-import { CanonicalPCBDocument } from '../domain/model';
+import { CanonicalPCBDocument } from '../domain/model.js';
 export declare enum DocumentState {
     DocumentLoaded = "DOCUMENT_LOADED",
     DocumentInspected = "DOCUMENT_INSPECTED",
@@ -25,11 +25,13 @@ export interface WorkflowStateTransition {
 }
 export declare class StateDrivenWorkflow {
     private document;
+    private cliPath;
+    private sessionId;
     private currentState;
     private validationFramework;
     private transaction;
     private auditLog;
-    constructor(document: CanonicalPCBDocument);
+    constructor(document: CanonicalPCBDocument, cliPath: string, sessionId: string);
     loadDocument(): Promise<WorkflowStateTransition>;
     inspectDocument(): Promise<WorkflowStateTransition>;
     validateGeometry(): Promise<WorkflowStateTransition>;

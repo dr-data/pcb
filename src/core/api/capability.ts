@@ -3,7 +3,7 @@
 // Unsupported operations fail explicitly with actionable diagnostics.
 // Do not fabricate unsupported API methods.
 
-import { LcedaCliAdapter, LcedaCliResult } from '../adapters/lceda-cli';
+import { LcedaCliAdapter, LcedaCliResult } from '../adapters/lceda-cli.js'; // Explicit .js extension for Node.js ESM resolution when running compiled dist modules via node tui_workflow.js (bundler output preserves source-style import paths without extensions which are invalid for plain JS scripts run directly)
 
 // API capability enum
 export enum ApiCapability {

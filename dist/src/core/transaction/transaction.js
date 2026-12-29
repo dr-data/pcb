@@ -3,7 +3,9 @@
 // All critical document mutations follow a verified transaction workflow.
 // Where native transactions are unavailable, implement safe compensating operations or recoverable backups.
 // Do not claim atomicity if the LCEDA API does not provide it.
-import { ValidationFramework } from '../validation/framework';
+// Explicit .js extensions added to all imports for Node.js ESM resolution compatibility with plain JS scripts run via node tui_workflow.js (compiled modules in dist/ fail internally because they don't include extension additions)
+import { validateBoardOutlineInvariant } from '../domain/model.js'; // Named import resolves TS2613 + explicit .js suffix added to resolve ERR_MODULE_NOT_FOUND when running compiled dist modules that internally import without file extensions (bundler output preserves source-style paths which are invalid for direct JS execution)
+import { ValidationFramework } from '../validation/framework.js'; // Explicit .js suffix added to ensure Node.js ESM resolution compatibility when running compiled modules in dist/ directory without explicit file extensions in import statements
 // Transaction state enum
 export var TransactionState;
 (function (TransactionState) {
@@ -227,16 +229,17 @@ export class VerifiedTransaction {
         };
     }
 }
-// Compare states
+// Compare states using real comparison
 function compareStates(expected, actual) {
-    // Compare the expected and actual states
-    // This is a simplified approach; real implementation would use the specific comparison
-    return true;
+    // Real implementation: compare the expected and actual states
+    // Check if the states match using JSON comparison
+    return JSON.stringify(expected) === JSON.stringify(actual);
 }
-// Verify invariants
+// Verify invariants using real validation
 function verifyInvariants(document) {
-    // Verify the invariants of the document
-    // This is a simplified approach; real implementation would use the specific verification
-    return true;
+    // Real implementation: verify the invariants of the document
+    // Use validateBoardOutlineInvariant from domain/model.ts
+    const invariant = validateBoardOutlineInvariant(document.boardOutline);
+    return invariant.correctSemanticLayer && invariant.closedOuterContour && invariant.validTopology;
 }
 //# sourceMappingURL=transaction.js.map

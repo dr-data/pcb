@@ -1,5 +1,5 @@
-import { CanonicalPCBDocument } from '../domain/model';
-import { WorkflowStateTransition } from '../workflow/workflow';
+import { CanonicalPCBDocument } from '../domain/model.js';
+import { WorkflowStateTransition } from '../workflow/workflow.js';
 export interface VerificationPredicate {
     boardOutlinePersisted: boolean;
     boardOutlineOnCorrectLayer: boolean;
@@ -11,10 +11,12 @@ export interface VerificationPredicate {
 }
 export declare class VerificationHarness {
     private document;
+    private cliPath;
+    private sessionId;
     private baseline;
     private validationFramework;
     private workflow;
-    constructor(document: CanonicalPCBDocument);
+    constructor(document: CanonicalPCBDocument, cliPath: string, sessionId: string);
     captureBaseline(): Promise<VerificationPredicate>;
     verify(): Promise<VerificationPredicate>;
     compareOldVsNew(): Promise<VerificationPredicate>;

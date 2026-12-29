@@ -1,5 +1,5 @@
-import { CanonicalPCBDocument } from '../domain/model';
-import { ValidationResultEntry } from '../validation/framework';
+import { CanonicalPCBDocument } from '../domain/model.js';
+import { ValidationResultEntry } from '../validation/framework.js';
 export declare enum TransactionState {
     ReadCurrentDocument = "READ_CURRENT_DOCUMENT",
     CaptureBaseline = "CAPTURE_BASELINE",

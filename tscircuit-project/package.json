@@ -1,0 +1,14 @@
+{
+  "name": "pcb-tscircuit",
+  "version": "1.0.0",
+  "description": "PCB board converted from JLC CLI to tscircuit format",
+  "main": "index.tsx",
+  "scripts": {
+    "dev": "tsci dev",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "tscircuit": "^0.0.3387"
+  },
+  "type": "module"
+}
